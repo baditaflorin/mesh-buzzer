@@ -9,7 +9,8 @@ steps:
     commands:
       - git clone --depth 1 --filter=blob:none --sparse https://github.com/baditaflorin/mesh-common.git ../mesh-common
       - git -C ../mesh-common sparse-checkout set --cone src testing scaffold scripts presets
-      - test "$(git -C ../mesh-common rev-parse HEAD)" = "c0dbaca835b1d13f24c7000f80824e88626bc151"
+      - git -C ../mesh-common fetch --depth 1 --filter=blob:none origin 5ff6bd45b242920a4e7e95564e8dbe7e4963a80d && git -C ../mesh-common checkout --detach FETCH_HEAD
+      - test "$(git -C ../mesh-common rev-parse HEAD)" = "5ff6bd45b242920a4e7e95564e8dbe7e4963a80d"
       - npm ci --prefix ../mesh-common
       - npm ci
       - npm run fmt:check
